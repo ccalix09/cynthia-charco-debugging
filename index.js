@@ -25,6 +25,13 @@ function getRandomNumber(min, max) {
 function checkGuess() {
   // Get value from guess input element
   const guess = parseInt(guessInput.value, 10);
+
+  if (guess < 1 || guess > 99) { // STRETCH GOAL: Should not be able to submit number less than 1 and number higher than 99
+    numberOfGuessesMessage.style.display = '';
+    numberOfGuessesMessage.innerHTML = "Please enter a number between 1 and 99."
+    guessInput.value = '';
+    return;
+  }
   attempts = attempts + 1;
 
   hideAllMessages();
@@ -37,24 +44,28 @@ function checkGuess() {
 
     submitButton.disabled = true;
     guessInput.disabled = true;
-  }
 
-  if (guess !== targetNumber) {
-    if (guess < targetNumber) {
+  } else { //BUG FIXED: Added else
+    if(guess < targetNumber) { // BUG FIXED: Removed extra if 
       tooLowMessage.style.display = '';
     } else {
-      tooLowMessage.style.display = '';
+      tooHighMessage.style.display = ''; // BUG FIXED: Edited so that too high message appears
     }
 
     const remainingAttempts = maxNumberOfAttempts - attempts;
 
     numberOfGuessesMessage.style.display = '';
-    numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
-  }
 
-  if (attempts ==== maxNumberOfAttempts) {
-    submitButton.disabled = true;
-    guessInput.disabled = true;
+    if (remainingAttempts === 1) {
+      numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> 1 guess remaining`; // STRETCH GOAL: If one guess is remaining should display as singular otherwise plural
+    } else {
+      numberOfGuessesMessage.innerHTML = `You guessed ${guess}. <br> ${remainingAttempts} guesses remaining`;
+    }
+    
+    if (attempts === maxNumberOfAttempts) {
+      submitButton.disabled = true;
+      guessInput.disabled = true;
+    }
   }
 
   guessInput.value = '';
@@ -63,21 +74,21 @@ function checkGuess() {
 }
 
 function hideAllMessages() {
-  for (let elementIndex = 0; elementIndex <= messages.length; elementIndex++) {
+  for (let elementIndex = 0; elementIndex < messages.length; elementIndex++) { // BUG FIXED: Changed <= to <
     messages[elementIndex].style.display = 'none';
   }
 }
 
-funtion setup() {
+function setup() { // BUG FIXED: Changed "funtion" to "function"
   // Get random number
   targetNumber = getRandomNumber(1, 100);
   console.log(`target number: ${targetNumber}`);
 
   // Reset number of attempts
-  maxNumberOfAttempts = 0;
+  attempts = 0; // BUG FIXED: Changed number of "maxNumberOfAttempts = 0" to "attempts = 0" 
 
   // Enable the input and submit button
-  submitButton.disabeld = false;
+  submitButton.disabled = false; // BUG FIXED: Changed "disabeld" to disabled"
   guessInput.disabled = false;
 
   hideAllMessages();
